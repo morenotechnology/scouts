@@ -1,0 +1,79 @@
+HELP.md
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Maven build output
+target/
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+# Logs / temp
+*.log
+*.tmp
+
+# Env files
+.env
+.env.local
+.env.production
+.env.development
+.env.qa
+
+# Database credentials
+application-*.properties
+!application.properties
+!**/application-test.properties
+
+# Supabase credentials
+supabase/
+.supabase/
+
+# Security files
+*.key
+*.p12
+*.pem
+keystore.*
+
+# QA Testing files (use Swagger instead)
+qa-testing.*
+test-upload.html
+postman_collection.json
+
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+# Application.properties
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
