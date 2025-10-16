@@ -23,14 +23,14 @@ interface DeleteCuotaModalProps {
 }
 
 export default function DeleteCuotaModal({ cuota, onRefresh }: DeleteCuotaModalProps) {
-  const tenantId = useTenant();
+  const { tenantId } = useTenant();
   const navigate = useNavigate();
 
   const handleDelete = async () => {
     console.log("Eliminando cuota:", cuota.fee_id);
     try{
       const response = await api.delete(
-        `finanzas/fees/${tenantId}/${cuota.fee_id}`
+        `${import.meta.env.VITE_BACKEND_URL}finanzas/fees/${tenantId}/${cuota.fee_id}`
       );
       if(response.status === 204) {
         toast.success("Cuota eliminada correctamente");

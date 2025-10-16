@@ -23,14 +23,14 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ActiveProfiles("test")
-@DataJpaTest
+@DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=none")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class GroupRepositoryTest {
 
     @Configuration
     @EnableJpaRepositories(basePackageClasses = GroupRepository.class)
-    @EntityScan(basePackages = "uao.edu.co.scouts_project")
+    @EntityScan(basePackageClasses = Group.class)
     static class JpaSliceConfig { }
 
     @Autowired

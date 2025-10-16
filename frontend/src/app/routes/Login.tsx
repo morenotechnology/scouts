@@ -83,8 +83,7 @@ const Login = () => {
                   })}
                 />
                 <Button
-                  variant="iconbutton"
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                  variant="eyebutton"
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   tabIndex={-1}

@@ -10,10 +10,12 @@ const ProtectedRoute = ({allowedRoles, children}: {allowedRoles: string[]; child
   if (isLoading) return <FullScreenLoader />;
 
   if (!isAuthenticated || !user) {
+    console.debug('[ProtectedRoute] redirecting to /login', { isAuthenticated, user });
     return <Navigate to="/login" replace />;
   }
 
   if (!currentUserRole || !allowedRoles.includes(currentUserRole)) {
+    console.debug('[ProtectedRoute] access denied, redirecting to /', { currentUserRole, allowedRoles });
     return <Navigate to="/" replace />;
   }
 

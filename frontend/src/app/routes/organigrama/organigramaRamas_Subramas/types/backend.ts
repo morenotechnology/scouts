@@ -1,30 +1,60 @@
+// Backend response / request types (Stage 3)
 
+/** BackendBranch (BackendRama) */
 export interface BackendBranch {
-  section_id: number;
-  tenant_id: string;
-  group_id: number;
+  sectionId?: string | number;
+  section_id?: string;
+  id?: string;
+  ID?: string;
+  Section_ID?: string;
+  tenantId?: number;
+  groupId?: number;
   name: string;
+  sectionName?: string;
   description?: string;
-  icon_object_url?: string | null;
-  photo_principal_url?: string | null;
-  gallery_object_urls?: string[];
-  gallery?: Array<{ id: string; url: string }>;
-  created_at?: string;
-  updated_at?: string;
-  min_age?: number;
-  max_age?: number;
+  sectionDescription?: string;
+  iconObjectUrl?: string | null;
+  photoPrincipalUrl?: string | null;
+  photoPrincipalObjectId?: string;
+  iconObjectId?: string;
+  galleryObjectUrls?: string[];
+  galleryObjectIds?: string[];
+  sectionGalleryObjectIds?: string[];
+  createdAt?: string;
+  updatedAt?: string;
+  minAge?: number;
+  maxAge?: number;
 }
+
+/** BackendSubgroup (BackendSubrama) */
 export interface BackendSubgroup {
-  subgroup_id: number;
-  tenant_id: string;
-  group_id: number;
-  section_id: number;
-  name: string;
-  description?: string | null;
-  photo_principal_url?: string | null;
-  is_active?: boolean;
-  created_at?: string;
-  updated_at?: string;
+  subgroup_id?: string;
+  subgroupId?: string;
+  id?: string;
+  ID?: string;
+  subgroupIdLegacy?: string;
+  subgroupName?: string;
+  subgroup_name?: string;
+  name?: string;
+  nombre?: string;
+  subgroupDescription?: string;
+  subgroup_description?: string;
+  description?: string;
+  section_id?: string;
+  sectionId?: string;
+  leader?: string;
+  leaderName?: string;
+  isActive?: boolean;
+  status?: string;
+  createdAt?: string;
+  memberCount?: number;
+  members?: number;
+  iconObjectUrl?: string | null;
+  photoPrincipalUrl?: string | null;
+  galleryObjectUrls?: string[];
+  iconObjectId?: string;
+  photoPrincipalObjectId?: string;
+  galleryObjectIds?: string[];
 }
 
 // Backend request payloads
@@ -45,15 +75,18 @@ export interface UpdateBranchBackendData {
 export interface CreateSubgroupBackendData {
   name: string;
   description?: string;
-  photoPrincipal?: string | null;
+  galleryObjectIds?: string[];
+  // Some backends expect snake_case field names for JSON. Keep both to be flexible.
   isActive?: boolean;
+  is_active?: boolean;
 }
 
 export interface UpdateSubgroupBackendData {
   name?: string;
   description?: string;
-  photoPrincipal?: string | null;
+  galleryObjectIds?: string[];
   isActive?: boolean;
+  is_active?: boolean;
 }
 
 export interface UpdateSubgroupMainImageData {

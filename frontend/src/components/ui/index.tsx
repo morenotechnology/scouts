@@ -1,16 +1,7 @@
-export { Button } from "./button";
-export { Input } from "./input";
-export { Label } from "./label";
-export { Checkbox } from "./checkbox";
-export { Badge } from "./badge";
-export {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./card";
+export { Button } from "./button"
+export { Input } from "./input"
+export { Label } from "./label"
+export { Checkbox } from "./checkbox"
 export {
   Dialog,
   DialogTrigger,
@@ -22,9 +13,8 @@ export {
   DialogClose,
   DialogOverlay,
   DialogPortal,
-} from "./dialog";
-export { Calendar } from "./calendar";
-export { Popover, PopoverContent, PopoverTrigger } from "./popover";
+} from "./dialog"
+export { Calendar } from "./calendar"
 export {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -41,7 +31,7 @@ export {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuRadioGroup,
-} from "./dropdown-menu";
+} from "./dropdown-menu"
 export {
   AlertDialog,
   AlertDialogPortal,
@@ -54,28 +44,17 @@ export {
   AlertDialogDescription,
   AlertDialogAction,
   AlertDialogCancel,
-} from "./alert-dialog";
-export { Separator } from "./separator";
+} from "./alert-dialog"
+export { Separator } from "./separator"
 export {
   Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "./accordion";
+} from "./accordion"
 export {
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,
-} from "./collapsible";
-export { Progress } from "./progress";
-export {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "./table";
-
-export { Textarea } from "./textarea";
+} from "./collapsible"
+export { Progress } from "./progress"

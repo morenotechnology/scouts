@@ -10,13 +10,13 @@ import { useNavigate } from "react-router-dom";
 export default function Gestion() {
   const [cuotas, setCuotas] = useState<Cuota[]>([]);
   const [loading, setLoading] = useState(true);
-  const tenantId = useTenant();
+  const { tenantId } = useTenant();
   const navigate = useNavigate();
 
   const fetchCuotas = useCallback(async () => {
     try {
       const response = await api.get(
-        `finanzas/fees/${tenantId}`
+        `${import.meta.env.VITE_BACKEND_URL}finanzas/fees/${tenantId}`
       );
 
       if (response.status === 200) {

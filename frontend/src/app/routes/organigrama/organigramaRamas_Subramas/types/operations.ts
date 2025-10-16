@@ -12,7 +12,7 @@ export interface GalleryAddOperation {
 
 export interface GalleryRemoveOperation {
   op: "remove";
-  targetUuid: string | null;
+  targetUuid: string;
 }
 
 export interface GalleryUpdatePayload {

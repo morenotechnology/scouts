@@ -3,16 +3,11 @@ import {
   fetchMemberAction,
   fetchMembersAction,
   updateMemberAction,
-  createMemberAction,
-  createMemberWithSchoolDataAction,
-  fetchMembersWithBranchAction,
-  fetchMembersByStatusAction,
-  updateMemberStatusAction,
 } from "./membersActions";
-import type { Member } from "@/types/member.type";
+import type { Member } from "@/models/types/memberTypes";
 
 interface MembersState {
-  members: Member[];
+  members: Member[] | null;
   member?: Member | null;
   loading: boolean;
   error: string | null;
@@ -73,77 +68,6 @@ const membersSlice = createSlice({
       state.message = action.payload.message;
     });
     builder.addCase(updateMemberAction.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload?.error as string;
-    });
-
-    builder.addCase(fetchMembersWithBranchAction.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-    });
-    builder.addCase(fetchMembersWithBranchAction.fulfilled, (state, action) => {
-      state.loading = false;
-      state.members = action.payload as Member[];
-    });
-    builder.addCase(fetchMembersWithBranchAction.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload as string;
-    });
-
-    builder.addCase(createMemberAction.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-      state.message = "";
-    });
-    builder.addCase(createMemberAction.fulfilled, (state, action) => {
-      state.loading = false;
-      state.message = action.payload.message;
-      if (action.payload.newMember) {
-        state.members.push(action.payload.newMember);
-      }
-    });
-    builder.addCase(createMemberAction.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload?.error as string;
-    });
-    builder.addCase(createMemberWithSchoolDataAction.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-      state.message = "";
-    });
-    builder.addCase(createMemberWithSchoolDataAction.fulfilled, (state, action) => {
-      state.loading = false;
-      state.message = action.payload.message;
-      if (action.payload.newMember) {
-        state.members.push(action.payload.newMember);
-      }
-    });
-    builder.addCase(createMemberWithSchoolDataAction.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload?.error as string;
-    });
-    builder.addCase(fetchMembersByStatusAction.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-    });
-    builder.addCase(fetchMembersByStatusAction.fulfilled, (state, action) => {
-      state.loading = false;
-      state.members = action.payload as Member[];
-    });
-    builder.addCase(fetchMembersByStatusAction.rejected, (state, action) => {
-      state.loading = false;
-      state.error = action.payload as string;
-    });
-    builder.addCase(updateMemberStatusAction.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-      state.message = "";
-    });
-    builder.addCase(updateMemberStatusAction.fulfilled, (state, action) => {
-      state.loading = false;
-      state.message = action.payload.message;
-    });
-    builder.addCase(updateMemberStatusAction.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload?.error as string;
     });

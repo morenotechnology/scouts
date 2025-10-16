@@ -25,7 +25,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ActiveProfiles("test")
-@DataJpaTest
+@DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=none")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 // 1) Desactiva el auto-config por defecto de repos en esta clase de test
 @ImportAutoConfiguration(exclude = JpaRepositoriesAutoConfiguration.class)
@@ -37,7 +37,7 @@ class SectionRepositoryTest {
 
     @Configuration
     @EnableJpaRepositories(basePackageClasses = SectionRepository.class)
-    @EntityScan(basePackages = "uao.edu.co.scouts_project")
+    @EntityScan(basePackageClasses = Section.class)
     static class JpaSliceConfig { }
 
     @Autowired

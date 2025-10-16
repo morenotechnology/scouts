@@ -102,8 +102,7 @@ const Register = () => {
                   })}
                 />
                 <Button
-                  variant="iconbutton"
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                  variant="eyebutton"
                   onClick={() => setShowPassword(!showPassword)}
                   type="button"
                 >
@@ -142,8 +141,7 @@ const Register = () => {
                   })}
                 />
                 <Button
-                  variant="iconbutton"
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                  variant="eyebutton"
                   onClick={() => setShowConfirm(!showConfirm)}
                   type="button"
                 >

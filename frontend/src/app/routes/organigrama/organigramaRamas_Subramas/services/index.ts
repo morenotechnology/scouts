@@ -1,4 +1,12 @@
+// ============================================================================
+// ÍNDICE PRINCIPAL DE SERVICIOS DE ORGANIGRAMA - REFACTORIZADO
+// ============================================================================
+// Este archivo sirve como punto de entrada único para todos los servicios
+// del módulo de organigrama refactorizado
 
+// ============================================================================
+// SERVICIOS PRINCIPALES REFACTORIZADOS
+// ============================================================================
 
 // CRUD para Ramas
 export {
@@ -20,25 +28,28 @@ export {
   deleteSubrama
 } from './subrama.service';
 
-// Gestión de imágenes (reexportadas desde la fachada central)
+// Gestión de imágenes básicas
 export {
   diagnoseBatchImageUpload,
   uploadSectionIcon,
   uploadSectionMainImage,
   uploadGalleryImages,
+} from './image-upload.service';
+
+export {
   removeSectionIcon,
-  removeSectionMainImage,
+  removeSectionMainImage
+} from './image-upload-core.service';
+
+// Gestión avanzada de galería de Ramas
+export {
   addGalleryImage,
   getGalleryImageUuids,
   replaceGalleryImage,
   removeGalleryImage,
   deleteGalleryImageById,
-  resolveGalleryItem,
-  replaceGalleryList,
-} from '../../services/imageFacade';
-
-// Nota: las funciones de galería se reexportan desde la fachada central (imageFacade)
-// El antiguo reexport desde './gallery.service' fue eliminado para evitar duplicados.
+  resolveGalleryItem
+} from './gallery.service';
 
 // Gestión de imágenes de Subramas
 export {
@@ -51,11 +62,14 @@ export {
   removeSubramaMainImage
 } from './subrama-image.service';
 
+// Constantes y configuraciones
+export { PATCH_ENDPOINTS } from '../constants/api-endpoints';
 
-
+// ============================================================================
 // UTILIDADES Y HELPERS
+// ============================================================================
 
-//  Función robusta para extraer UUIDs de URLs de Supabase
+// ✅ Función robusta para extraer UUIDs de URLs de Supabase
 export const extractObjectIdFromUrl = (url: string): string | null => {
   if (!url) return null;
   // Buscar cualquier UUID válido (36 caracteres)
@@ -74,3 +88,18 @@ export const extractObjectIdsFromUrls = (urls: string[]): string[] => {
 export const clearAllStorageData = (): void => {
   console.warn('clearAllStorageData no está disponible en modo backend real');
 };
+
+
+// ============================================================================
+// INFORMACIÓN DE LA REFACTORIZACIÓN
+// ============================================================================
+console.log('✅ [OrganigamaServices] Servicios refactorizados cargados:');
+console.log('   📁 rama.service.ts - CRUD de Ramas (separado)');
+console.log('   📁 subrama.service.ts - CRUD de Subramas (separado)');
+console.log('   📁 image-upload-core.service.ts - Upload básico (separado)');
+console.log('   📁 gallery.service.ts - Gestión galería Ramas (separado)');
+console.log('   📁 subrama-image.service.ts - Gestión imágenes Subramas (separado)');
+console.log('   📁 api-endpoints.ts - Configuración endpoints (separado)');
+console.log('🚀 [OrganigamaServices] Arquitectura modular implementada exitosamente');
+console.log('📝 [OrganigamaServices] Archivo original: ~1227 líneas → 6 módulos especializados');
+console.log('🎯 [OrganigamaServices] Beneficios: Mantenibilidad, Separación de responsabilidades, Testing unitario');

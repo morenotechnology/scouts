@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import api from '@/api/axios';
-import { buildRoleInfo, RawRole, getRoleLabel } from '@/roles/roles';
+import { buildRoleInfo, RawRole, getRoleLabel, normalizeRawRole } from '@/roles/roles';
 import { RoleContext } from './role-context';
 import type { RoleStatus, RoleContextValue } from './role-context';
 
@@ -48,8 +48,16 @@ export const RoleProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setError(undefined);
     try {
       const result = await fetchRolesWithRetry();
+      // Debug: mostrar lo que trae el backend y cómo lo normalizamos
+      console.debug('[RoleProvider] roles raw from backend:', result.roles);
+      console.debug('[RoleProvider] selected raw role:', result.selected);
       setRoles(result.roles);
-      setCurrentUserRole(result.selected ?? RawRole.GUEST);
+  // Normalizar y mapear roles especiales para pruebas:
+  // - si el backend devuelve ACUDIENTE, tratarlo temporalmente como SCOUTER (solicitud de prueba)
+  const normalized = normalizeRawRole(result.selected ?? RawRole.GUEST);
+  const mapped = normalized === RawRole.ACUDIENTE ? RawRole.SCOUTER : normalized;
+      console.debug('[RoleProvider] normalized role:', normalized, 'mapped role:', mapped);
+      setCurrentUserRole(mapped);
       setStatus('success');
     } catch {
       console.error('Servicio interrumpido por falta de conexión');

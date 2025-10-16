@@ -157,3 +157,18 @@ body {
 [data-slot="sidebar-content"]::-webkit-scrollbar-thumb:active {
   background: var(--sidebar-scroll-thumb-active);
 }
+
+.truncate-nickname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  max-width: 8rem;
+}
+
+@media (max-width: 768px) {
+  .truncate-nickname {
+    white-space: normal;
+    text-overflow: clip;
+  }
+}

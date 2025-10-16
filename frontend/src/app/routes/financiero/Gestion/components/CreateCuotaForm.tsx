@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
-import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { toast, type ExternalToast } from "sonner";
 import api from "@/api/axios";
@@ -59,7 +58,7 @@ export default function CreateCuotaForm({
   isEditMode = false,
   onRefresh,
 }: CreateCuotaFormProps) {
-  const tenantId = useTenant();
+  const { tenantId } = useTenant();
   const navigate = useNavigate();
 
   const [showAssociatedToField, setShowAssociatedToField] = useState(false);
@@ -182,7 +181,7 @@ export default function CreateCuotaForm({
         };
 
         const response = await api.patch(
-          `finanzas/fees/${tenantId}/${cuotaId}`,
+          `${import.meta.env.VITE_BACKEND_URL}finanzas/fees/${tenantId}/${cuotaId}`,
           dataToSendEdit
         );
 
@@ -204,7 +203,7 @@ export default function CreateCuotaForm({
       // Modo creación: crear nueva cuota
       try {
         const response = await api.post(
-          `finanzas/fees`,
+          `${import.meta.env.VITE_BACKEND_URL}finanzas/fees`,
           dataToSendCreate
         );
 
@@ -332,7 +331,7 @@ export default function CreateCuotaForm({
                         disabled={isEditMode}
                       >
                         {field.value ? (
-                          format(field.value, "PPP", { locale: es })
+                          format(field.value, "PPP")
                         ) : (
                           <span>Selecciona una fecha</span>
                         )}
@@ -376,7 +375,7 @@ export default function CreateCuotaForm({
                           disabled={isEditMode}
                         >
                           {field.value ? (
-                            format(field.value, "PPP", { locale: es })
+                            format(field.value, "PPP")
                           ) : (
                             <span>Selecciona una fecha</span>
                           )}
@@ -462,8 +461,8 @@ export default function CreateCuotaForm({
                 // En modo creación, mostrar select
                 const handleValueChange = (value: string) => {
                   if (scopeValue === "SCOUT") {
-                    const member = members.find(m => m.member_id?.toString() === value);
-                    if (member && member.member_id) {
+                    const member = members.find(m => m.member_id.toString() === value);
+                    if (member) {
                       field.onChange({ id: member.member_id.toString(), name: `${member.first_name} ${member.last_name}` });
                     }
                   } else if (scopeValue === "SUBGROUP") {
@@ -502,12 +501,10 @@ export default function CreateCuotaForm({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {scopeValue === "SCOUT" && members
-                          .filter(member => member.member_id !== undefined)
-                          .map((member) => (
+                        {scopeValue === "SCOUT" && members.map((member) => (
                           <SelectItem
                             key={member.member_id}
-                            value={member.member_id!.toString()}
+                            value={member.member_id.toString()}
                           >
                             {member.member_id} - {member.first_name} {member.last_name}
                           </SelectItem>
